@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>ANA</title>
+</head>
+<body>
+<header>
+  <h1>ANA</h1>
+  <div class="tools">
+    <button class="icon" id="mute" aria-pressed="true" title="Voz da ANA" aria-label="Voz da ANA"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button class="icon" id="ear" aria-pressed="false" title="Escuta contínua" aria-label="Escuta contínua"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0M6 12a6 6 0 0 1 12 0"/><circle cx="12" cy="12" r="1.6"/><path d="M12 14v5"/></svg></button>
+    <button class="icon" id="cfg" title="Segurança" aria-label="Segurança"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+    <button class="icon stop" id="stop" title="Parar tudo e bloquear" aria-label="Parar tudo e bloquear"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg></button>
+  </div>
+</header>
+<div class="reactor"><div class="orb" id="orb" data-s="locked"><i></i><i></i><i></i><b></b></div></div>
+<div class="state" id="state"></div>
+<div id="log" aria-live="polite"></div>
+<form id="f" autocomplete="off">
+  <button type="button" class="round" id="mic" title="Falar" aria-label="Falar"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <input id="t" placeholder="Fale ou escreva para a ANA" aria-label="Mensagem" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="round" aria-label="Enviar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+
+<div class="overlay hidden" id="setup"><form class="card" id="setup-form">
+  <h2>Primeiro acesso</h2>
+  <p>Crie a palavra de segurança. Ela cifra tudo neste aparelho, <b>não pode ser recuperada</b> e é a palavra que encerra todos os processos da ANA.</p>
+  <input id="s-pw" type="password" placeholder="Palavra de segurança" autocomplete="new-password">
+  <input id="s-pw2" type="password" placeholder="Repita a palavra" autocomplete="new-password">
+  <input id="s-key" type="password" placeholder="Chave da API da Anthropic (sk-ant-…)" autocomplete="off">
+  <div class="err" id="s-err"></div>
+  <button class="btn" id="s-go">Criar e entrar</button>
+</form></div>
+
+<div class="overlay" id="lock"><form class="card" id="lock-form">
+  <h2>ANA</h2>
+  <p id="l-msg">Digite sua palavra de segurança.</p>
+  <input id="l-pw" type="password" placeholder="Palavra de segurança" autocomplete="current-password">
+  <div class="err" id="l-err"></div>
+  <button class="btn" id="l-go">Desbloquear</button>
+</form></div>
+
+<div class="overlay hidden" id="conf"><form class="card" id="conf-form">
+  <h2>Confirmar ação</h2>
+  <div class="act" id="c-sum"></div>
+  <input id="c-pw" type="password" placeholder="Palavra de segurança" autocomplete="off">
+  <div class="err" id="c-err"></div>
+  <div class="row"><button type="button" class="btn ghost" id="c-no">Negar</button><button class="btn warn" id="c-go">Autorizar</button></div>
+</form></div>
+
+<div class="overlay hidden" id="sec"><form class="card" id="sec-form">
+  <h2>Segurança</h2>
+  <p>Informe a palavra atual. Preencha só o que quiser trocar.</p>
+  <input id="g-cur" type="password" placeholder="Palavra atual" autocomplete="off">
+  <input id="g-new" type="password" placeholder="Nova palavra (opcional, mín. 6)" autocomplete="new-password">
+  <input id="g-key" type="password" placeholder="Nova chave da API (opcional)" autocomplete="off">
+  <div class="err" id="g-err"></div>
+  <div class="row"><button type="button" class="btn ghost" id="g-no">Cancelar</button><button class="btn" id="g-go">Salvar</button></div>
+</form></div>
+
+<script src="vault.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
