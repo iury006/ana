@@ -64,3 +64,5 @@ svg.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .err{color:var(--red);font-size:13px;min-height:18px}
 .act{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:10px 12px;font-size:13.5px;overflow-wrap:anywhere}
 .mini{display:grid;place-items:center;margin:0 auto 4px}
+
+.m a{color:var(--ice)}
